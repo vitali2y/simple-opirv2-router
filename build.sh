@@ -13,7 +13,7 @@
 set -e
 
 # configuration
-VER=0.8.0
+VER=0.9.0
 WIFI_SSID="${WIFI_SSID:-opi}"
 WIFI_PASSWORD="${WIFI_PASSWORD:-$(dd if=/dev/urandom bs=12 count=1 2>/dev/null | base64 | cut -c1-12)}"
 IMG_NAME="irradium-opi-router${VER}.img"
@@ -174,8 +174,8 @@ LogLevel VERBOSE
 Subsystem sftp internal-sftp
 EOF
 
-# set fallback DNS
-echo "nameserver 8.8.8.8" | sudo tee "$ROOT_MNT/etc/resolv.conf" > /dev/null
+# set fallback DNS (Cloudflare block malware and phishing)
+echo "nameserver 1.1.1.2" | sudo tee "$ROOT_MNT/etc/resolv.conf" > /dev/null
 
 # udhcpc script (with onlink)
 cat <<'EOF' | sudo tee "$ROOT_MNT/etc/udhcpc.script" >/dev/null
